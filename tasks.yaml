@@ -1,0 +1,108 @@
+# tasks.yaml — Task definitions for AI Career Counselor
+
+analyze_profile:
+  description: >
+    You have received the following user information:
+
+    {user_context}
+
+    Your task is to carefully analyze this information and produce a structured
+    profile summary. Extract the following:
+    - A clean list of confirmed current skills (technical + soft skills)
+    - Key interests and passions mapped to career domains
+    - Educational background summary
+    - Career motivation and goals
+    - Any notable strengths or unique advantages
+
+    Present this as a well-organized PROFILE SUMMARY section.
+  expected_output: >
+    A structured Profile Summary with clearly labeled sections:
+    1. Name & Background
+    2. Current Skills (bulleted list)
+    3. Interests & Passions
+    4. Career Goal
+    5. Notable Strengths
+
+identify_skill_gaps:
+  description: >
+    Based on the profile summary from the previous task, your job is to identify
+    the skill gaps between the user's current skills and the requirements for
+    the role: "{target_role}".
+
+    Research and list:
+    - Core technical skills required for this role (must-have)
+    - Soft skills and behavioral competencies required
+    - Tools, frameworks, or technologies commonly expected
+    - Certifications or qualifications that strengthen the profile
+
+    Then compare against the user's current skills and clearly label:
+    - ✅ Skills the user ALREADY HAS
+    - ❌ Skills the user NEEDS TO LEARN (prioritized by importance)
+
+    Be specific. For example, don't just say "Python" — say "Python for data
+    manipulation (Pandas, NumPy)" if that's what the role needs.
+  expected_output: >
+    A structured Skill Gap Analysis with:
+    1. Role Requirements (full list)
+    2. Skills Already Possessed (✅)
+    3. Skill Gaps — Priority 1 (Critical, learn first)
+    4. Skill Gaps — Priority 2 (Important, learn next)
+    5. Skill Gaps — Priority 3 (Good to have)
+
+recommend_courses:
+  description: >
+    Based on the skill gaps identified in the previous task, recommend the best
+    learning resources to address each gap. For each skill gap:
+
+    - Recommend 1–2 specific courses (with platform name, e.g. Coursera, Udemy)
+    - Mention if free or paid
+    - Indicate approximate duration
+    - Include at least one free YouTube channel or free resource per skill area
+    - Suggest 1 hands-on project idea per skill area
+
+    Organize recommendations by priority (matching Priority 1, 2, 3 from gaps).
+    Also recommend:
+    - 1–2 books relevant to the target role
+    - 1–2 communities or platforms for networking (e.g. LinkedIn groups, Discord)
+  expected_output: >
+    A structured Course Recommendation Plan with:
+    1. Priority 1 Courses (for critical gaps)
+    2. Priority 2 Courses (for important gaps)
+    3. Priority 3 Courses (for good-to-have gaps)
+    4. Recommended Books
+    5. Communities & Networking Platforms
+    Each entry must include: Course Name | Platform | Free/Paid | Duration | Project Idea
+
+career_roadmap:
+  description: >
+    You are now the final Career Advisor. Using all the analysis from the
+    previous tasks (profile summary, skill gaps, and course recommendations),
+    create a comprehensive 12-month career roadmap for {name} targeting the
+    role of {target_role}.
+
+    The roadmap must be organized into clear monthly or bi-monthly phases:
+    - Phase 1 (Month 1–2): Foundation building
+    - Phase 2 (Month 3–4): Core skill development
+    - Phase 3 (Month 5–6): Intermediate projects and portfolio
+    - Phase 4 (Month 7–8): Advanced skills and specialization
+    - Phase 5 (Month 9–10): Job preparation (resume, portfolio, GitHub)
+    - Phase 6 (Month 11–12): Applications, networking, and interview prep
+
+    Each phase must include:
+    - What to learn
+    - What to build/do
+    - Milestones to achieve
+    - Success metrics
+
+    End with:
+    - 3 motivational tips personalized to this user
+    - A one-paragraph inspiring closing message
+  expected_output: >
+    A complete, structured Career Roadmap with:
+    1. Executive Summary (2–3 lines)
+    2. Six Phases with clear actions, milestones, and timelines
+    3. Portfolio & GitHub Strategy
+    4. Job Search Strategy (Month 9–12)
+    5. Interview Preparation Tips
+    6. Personalized Motivational Closing
+    The output must be clean, readable, and ready to save as a report.

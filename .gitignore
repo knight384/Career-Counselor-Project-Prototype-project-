@@ -1,0 +1,28 @@
+# Environment variables (Sensitive)
+.env
+
+# Virtual environments
+venv/
+.venv/
+venv313/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE / Tool specific
+.vscode/
+.idea/
+.agent/
+.ralphy/
+
+# Project specific data (Personal/Generated)
+career_memory.json
+career_report_*.txt
+
+# OS specific
+Thumbs.db
+Desktop.ini
+.DS_Store
